@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MHT CET 2027 Master Blueprint — PCM &amp; OMS Strategy</title>
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#07090F',
+            surface: '#0E131F',
+            saffron: '#F97316',
+            cyanGlow: '#06B6D4',
+            emeraldGlow: '#10B981',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lenis Smooth Scroll, GSAP + ScrollTrigger, Lucide Icons -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg: #07090F;
+      --saffron: #F97316;
+      --cyan: #06B6D4;
+      --emerald: #10B981;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: #E2E8F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Lenis Recommended CSS */
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+    .lenis.lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+
+    /* Subtle architectural grid background */
+    .bg-grid {
+      background-size: 46px 46px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    }
+
+    /* Glassmorphic Cards */
+    .glass {
+      background: rgba(14, 19, 31, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.75);
+    }
+
+    .glass-hover {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(249, 115, 22, 0.38);
+      box-shadow: 0 24px 60px -18px rgba(249, 115, 22, 0.14);
+    }
+
+    /* Gradient Text */
+    .text-gradient {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F97316 52%, #06B6D4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.1);
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #F97316;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(249, 115, 22, 0.75);
+      border: 2px solid #07090F;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    input[type="range"].slider-cyan::-webkit-slider-thumb {
+      background: #06B6D4;
+      box-shadow: 0 0 14px rgba(6, 182, 212, 0.75);
+    }
+    input[type="range"].slider-emerald::-webkit-slider-thumb {
+      background: #10B981;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.75);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07090F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F97316;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      header, #toast, .no-print {
+        display: none !important;
+      }
+      .glass {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        color: #0f172a !important;
+      }
+      .text-white, .text-slate-200, .text-slate-300 {
+        color: #0f172a !important;
+      }
+      .text-slate-400 {
+        color: #475569 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian bg-grid text-slate-200 selection:bg-saffron/30 selection:text-orange-200 relative">
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-white/5 no-print">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-saffron via-cyanGlow to-emeraldGlow shadow-[0_0_12px_rgba(249,115,22,0.8)]"></div>
+  </div>
+
+  <!-- Ambient Background Glows -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10 no-print">
+    <div class="absolute -top-36 -left-32 w-[480px] h-[480px] rounded-full bg-saffron/15 blur-[140px]"></div>
+    <div class="absolute top-1/3 -right-40 w-[520px] h-[520px] rounded-full bg-cyanGlow/15 blur-[140px]"></div>
+    <div class="absolute bottom-0 left-1/4 w-[420px] h-[420px] rounded-full bg-emeraldGlow/10 blur-[140px]"></div>
+  </div>
+
+  <!-- Custom Toast Notification (No alert/confirm) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 glass px-4 py-3 rounded-xl border-saffron/40 flex items-center gap-3 shadow-2xl no-print">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-emeraldGlow"></i>
+    <span id="toast-msg" class="text-sm font-medium text-white">Done</span>
+  </div>
+
+  <!-- Sticky Floating Glassmorphic Navigation Bar -->
+  <header class="fixed top-3 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-6xl glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between no-print">
+    <a href="#hero" data-scroll-to="#hero" class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-saffron to-cyanGlow flex items-center justify-center text-obsidian font-display font-bold text-xs shadow-lg shadow-saffron/25">
+        MH27
+      </div>
+      <div>
+        <span class="font-display font-bold text-white tracking-tight text-sm sm:text-base">MHT CET <span class="text-saffron">2027</span></span>
+        <span class="hidden sm:inline-block text-[11px] font-mono text-slate-400 ml-2 px-2 py-0.5 rounded-full bg-white/5 border border-white/10">BLUEPRINT</span>
+      </div>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-1 text-xs font-medium text-slate-300">
+      <a href="#timeline" data-scroll-to="#timeline" class="px-3 py-1.5 rounded-lg hover:bg-white/5 hover:text-saffron transition">Dates</a>
+      <a href="#pattern" data-scroll-to="#pattern" class="px-3 py-1.5 rounded-lg hover:bg-white/5 hover:text-saffron transition">Speed Lab</a>
+      <a href="#predictor" data-scroll-to="#predictor" class="px-3 py-1.5 rounded-lg hover:bg-white/5 hover:text-saffron transition">Predictor</a>
+      <a href="#colleges" data-scroll-to="#colleges" class="px-3 py-1.5 rounded-lg hover:bg-white/5 hover:text-saffron transition">Colleges</a>
+      <a href="#syllabus" data-scroll-to="#syllabus" class="px-3 py-1.5 rounded-lg hover:bg-white/5 hover:text-saffron transition">Syllabus</a>
+      <a href="#oms" data-scroll-to="#oms" class="px-3 py-1.5 rounded-lg hover:bg-white/5 hover:text-saffron transition">OMS Playbook</a>
+      <a href="#cap" data-scroll-to="#cap" class="px-3 py-1.5 rounded-lg hover:bg-white/5 hover:text-saffron transition">CAP</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="#predictor" data-scroll-to="#predictor" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-saffron text-obsidian hover:bg-orange-400 transition shadow-lg shadow-saffron/25 flex items-center gap-1.5">
+        <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
+        <span>College Predictor</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-24 space-y-24 sm:space-y-32">
+
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="hero" class="pt-4 sm:pt-10">
+      <div class="text-center max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass border-saffron/30 text-xs font-mono text-saffron mb-6">
+          <span class="w-2 h-2 rounded-full bg-saffron animate-pulse"></span>
+          <span>MAHARASHTRA ENGINEERING • PCM &amp; OMS STRATEGY</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] mb-5">
+          <span class="text-gradient">MHT CET 2027</span><br />
+          <span class="text-white">Master Blueprint</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed mb-8">
+          PCM Engineering, 2-Attempt Strategy, OMS (Outside Maharashtra / Gujarat) Admission Reality, Live Score-to-College Predictor, Class 11 Syllabus Tracker &amp; CAP Counselling Guide.
+        </p>
+
+        <!-- 4 Key Stat Pills -->
+        <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10">
+          <span class="px-3.5 py-1.5 rounded-xl glass text-xs sm:text-sm font-mono text-white border-white/10">200 Marks • 150 MCQs</span>
+          <span class="px-3.5 py-1.5 rounded-xl glass text-xs sm:text-sm font-mono text-emeraldGlow border-emeraldGlow/30">Zero Negative Marking</span>
+          <span class="px-3.5 py-1.5 rounded-xl glass text-xs sm:text-sm font-mono text-saffron border-saffron/30">2 Attempts (Best Counts)</span>
+          <span class="px-3.5 py-1.5 rounded-xl glass text-xs sm:text-sm font-mono text-cyanGlow border-cyanGlow/30">80% Class 12 / 20% Class 11</span>
+        </div>
+      </div>
+
+      <!-- Dual Live Countdown Timers -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto mb-8">
+        <!-- Session 1 Countdown -->
+        <div class="glass glass-hover rounded-2xl p-6 border-saffron/30">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <i data-lucide="flame" class="w-4 h-4 text-saffron"></i>
+              <span class="text-xs font-mono uppercase tracking-wider text-saffron">Session 1 PCM (Compulsory)</span>
+            </div>
+            <span class="text-xs font-mono text-slate-400">16 Apr 2027 • 09:00 IST</span>
+          </div>
+          <div id="cd-s1" class="grid grid-cols-4 gap-2 text-center font-mono">
+            <div class="bg-white/5 rounded-xl py-3"><div class="text-2xl sm:text-3xl font-bold text-white" data-unit="d">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Days</div></div>
+            <div class="bg-white/5 rounded-xl py-3"><div class="text-2xl sm:text-3xl font-bold text-white" data-unit="h">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Hrs</div></div>
+            <div class="bg-white/5 rounded-xl py-3"><div class="text-2xl sm:text-3xl font-bold text-white" data-unit="m">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Min</div></div>
+            <div class="bg-white/5 rounded-xl py-3"><div class="text-2xl sm:text-3xl font-bold text-saffron" data-unit="s">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Sec</div></div>
+          </div>
+        </div>
+
+        <!-- Session 2 Countdown -->
+        <div class="glass glass-hover rounded-2xl p-6 border-cyanGlow/30">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <i data-lucide="calendar-clock" class="w-4 h-4 text-cyanGlow"></i>
+              <span class="text-xs font-mono uppercase tracking-wider text-cyanGlow">Session 2 PCM (Optional)</span>
+            </div>
+            <span class="text-xs font-mono text-slate-400">10 May 2027 • 09:00 IST</span>
+          </div>
+          <div id="cd-s2" class="grid grid-cols-4 gap-2 text-center font-mono">
+            <div class="bg-white/5 rounded-xl py-3"><div class="text-2xl sm:text-3xl font-bold text-white" data-unit="d">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Days</div></div>
+            <div class="bg-white/5 rounded-xl py-3"><div class="text-2xl sm:text-3xl font-bold text-white" data-unit="h">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Hrs</div></div>
+            <div class="bg-white/5 rounded-xl py-3"><div class="text-2xl sm:text-3xl font-bold text-white" data-unit="m">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Min</div></div>
+            <div class="bg-white/5 rounded-xl py-3"><div class="text-2xl sm:text-3xl font-bold text-cyanGlow" data-unit="s">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Sec</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prominent OMS / Gujarat Student Catch Alert Card -->
+      <div class="max-w-4xl mx-auto glass rounded-2xl p-6 border-saffron/50 bg-gradient-to-r from-saffron/15 via-saffron/5 to-transparent relative overflow-hidden">
+        <div class="flex flex-col sm:flex-row items-start gap-4">
+          <div class="p-3 rounded-xl bg-saffron/20 text-saffron shrink-0">
+            <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="text-xs font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-saffron text-obsidian font-bold">CRITICAL OMS CATCH</span>
+              <h2 class="font-display text-lg font-bold text-white">Outside Maharashtra (Gujarat) Students Read This First!</h2>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed mt-1.5">
+              Maharashtra ke bahar ke students <strong>All India Candidature (OMS)</strong> mein aate hain. Maharashtra ki CAP counselling mein All India seats par <strong class="text-saffron">JEE Main percentile ko MHT CET score se pehle preference milti hai</strong>. Matlab agar tum JEE Main de rahe ho, toh COEP, SPIT, PICT, DJ Sanghvi jaise colleges mein admission tumhare <strong>JEE Main score</strong> se hi hoga — MHT CET exam dena compulsory nahi hai.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. DATES & TWO-ATTEMPT TIMELINE ==================== -->
+    <section id="timeline" class="reveal-card">
+      <div class="mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-saffron">01 / Schedule</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Dates &amp; Two-Attempt Timeline</h2>
+        <p class="text-slate-400 mt-2">Official Portal: <span class="font-mono text-cyanGlow">cetcell.mahacet.org</span> • First attempt compulsory, second optional (best percentile counts).</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+        <div class="glass glass-hover rounded-2xl p-5">
+          <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white/10 text-slate-200">Dec 2026 / Jan 2027</span>
+          <h3 class="font-display font-bold text-white text-lg mt-3">Registration Window</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Online form at <span class="font-mono text-cyanGlow">cetcell.mahacet.org</span>. Expected OMS Fee: <strong class="text-white">₹800 – ₹1,000</strong>.</p>
+        </div>
+
+        <div class="glass glass-hover rounded-2xl p-5 border-saffron/35">
+          <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-saffron/20 text-saffron">16 – 26 April 2027</span>
+          <h3 class="font-display font-bold text-white text-lg mt-3">PCM Session 1</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed"><strong class="text-saffron">Compulsory attempt</strong>. Multiple shifts in CBT mode across Maharashtra &amp; select cities.</p>
+        </div>
+
+        <div class="glass glass-hover rounded-2xl p-5 border-cyanGlow/35">
+          <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-cyanGlow/20 text-cyanGlow">10 – 15 May 2027</span>
+          <h3 class="font-display font-bold text-white text-lg mt-3">PCM Session 2</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed"><strong class="text-cyanGlow">Optional second attempt</strong> to improve your score. Best of both percentiles is counted.</p>
+        </div>
+
+        <div class="glass glass-hover rounded-2xl p-5 border-emeraldGlow/35">
+          <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-emeraldGlow/20 text-emeraldGlow">May – July 2027</span>
+          <h3 class="font-display font-bold text-white text-lg mt-3">CAP Counselling</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Online CAP registration, E-Scrutiny verification, 3 CAP rounds + ILS/Spot rounds.</p>
+        </div>
+      </div>
+
+      <!-- 2027 Aadhaar Update Note -->
+      <div class="glass rounded-xl p-4 border-cyanGlow/30 flex items-center gap-3 text-xs sm:text-sm text-slate-300">
+        <i data-lucide="fingerprint" class="w-5 h-5 text-cyanGlow shrink-0"></i>
+        <span><strong>2027 New Update:</strong> Malpractice rokne ke liye CET Cell is saal <strong>Aadhaar-based exam centre allotment</strong> plan kar raha hai — form bharte waqt Aadhaar aur current address details bilkul accurate rakhna.</span>
+      </div>
+    </section>
+
+    <!-- ==================== 3. EXAM PATTERN & SPEED LAB ==================== -->
+    <section id="pattern" class="reveal-card">
+      <div class="mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-cyanGlow">02 / Exam Architecture</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Exam Pattern &amp; Speed Lab</h2>
+        <p class="text-slate-400 mt-2">Computer-Based Test (CBT) • 3 Hours (180 mins) with <strong class="text-white">strictly locked 90 + 90 min sections</strong>.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+        <!-- Section 1 -->
+        <div class="glass glass-hover rounded-2xl p-6 border-cyanGlow/25">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-cyanGlow/15 text-cyanGlow">SECTION 1 (LOCKED 90 MINS)</span>
+            <span class="text-xs font-mono text-amber-400">0.9 min / question</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-white">Physics + Chemistry</h3>
+          <div class="grid grid-cols-2 gap-3 mt-5 font-mono">
+            <div class="bg-white/5 rounded-xl p-3.5">
+              <div class="text-xs text-slate-400">Physics</div>
+              <div class="text-xl font-bold text-white mt-1">50 Q × 1 = 50</div>
+            </div>
+            <div class="bg-white/5 rounded-xl p-3.5">
+              <div class="text-xs text-slate-400">Chemistry</div>
+              <div class="text-xl font-bold text-white mt-1">50 Q × 1 = 50</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 mt-4">Total: <strong class="text-cyanGlow font-mono">100 Marks</strong>. 90 mins khatam hote hi Section 1 auto-submit ho jata hai.</p>
+        </div>
+
+        <!-- Section 2 -->
+        <div class="glass glass-hover rounded-2xl p-6 border-saffron/25">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-saffron/15 text-saffron">SECTION 2 (LOCKED 90 MINS)</span>
+            <span class="text-xs font-mono text-saffron">1.8 min / question</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-white">Mathematics (High Weightage)</h3>
+          <div class="grid grid-cols-2 gap-3 mt-5 font-mono">
+            <div class="bg-white/5 rounded-xl p-3.5">
+              <div class="text-xs text-slate-400">Questions</div>
+              <div class="text-xl font-bold text-white mt-1">50 MCQs</div>
+            </div>
+            <div class="bg-white/5 rounded-xl p-3.5">
+              <div class="text-xs text-slate-400">Marking</div>
+              <div class="text-xl font-bold text-saffron mt-1">+2 Marks / Q</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 mt-4">Total: <strong class="text-saffron font-mono">100 Marks</strong>. Lengthy &amp; speed-based — pure rank decider.</p>
+        </div>
+      </div>
+
+      <!-- Highlights: Zero Negative Marking & 100% Entrance Merit -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="glass rounded-2xl p-5 flex items-start gap-4 border-emeraldGlow/30">
+          <div class="p-2.5 rounded-xl bg-emeraldGlow/15 text-emeraldGlow shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-white">Zero Negative Marking (Attempt All 150!)</h4>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Galat answer par <strong>0 marks kat'te hain</strong>. Ek bhi question khali mat chhodna — smart guessing zaroor karo.</p>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-5 flex items-start gap-4 border-white/15">
+          <div class="p-2.5 rounded-xl bg-cyanGlow/15 text-cyanGlow shrink-0">
+            <i data-lucide="award" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-white">100% Entrance Merit (No 50:50 Board Rule)</h4>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">GUJCET ki tarah 50% Board weightage <strong>nahi hai</strong>. Sirf 12th PCM mein minimum <strong>45% aggregate</strong> (General) eligibility chahiye.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE SCORE-TO-PERCENTILE & COLLEGE PREDICTOR ==================== -->
+    <section id="predictor" class="reveal-card">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-saffron">03 / Interactive Tool</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Score-to-Percentile &amp; College Predictor</h2>
+          <p class="text-slate-400 mt-1 text-sm">Switch between OMS (JEE Main %ile) and Maharashtra (MHT CET Score / 200).</p>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="inline-flex glass p-1 rounded-xl self-start">
+          <button id="mode-oms" class="px-4 py-2 rounded-lg text-xs font-semibold bg-saffron text-obsidian transition cursor-pointer">
+            OMS / Gujarat (JEE Main %ile)
+          </button>
+          <button id="mode-mh" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+            Maharashtra (MHT CET / 200)
+          </button>
+        </div>
+      </div>
+
+      <div class="glass rounded-3xl p-6 sm:p-8 border-saffron/25">
+        <!-- OMS / JEE Main Mode -->
+        <div id="panel-oms" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label class="text-sm font-semibold text-white">Your JEE Main Percentile</label>
+                <span id="jee-val" class="font-mono text-2xl font-bold text-saffron">98.8%</span>
+              </div>
+              <input id="jee-slider" type="range" min="85" max="100" step="0.1" value="98.8" class="w-full" />
+              <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1.5">
+                <span>85.0 %ile</span>
+                <span>All India CAP Quota</span>
+                <span>100.0 %ile</span>
+              </div>
+            </div>
+
+            <div class="bg-rose-500/10 border border-rose-500/30 rounded-xl p-4 text-xs text-rose-200 flex items-start gap-2.5">
+              <i data-lucide="ban" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i>
+              <span><strong>VJTI Mumbai Flag:</strong> VJTI Mumbai mein <strong>All India (JEE Main) seats nahi hoti</strong> — sirf Maharashtra Domicile students ke liye hai.</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-3">Predicted All India Quota Colleges (CSE/IT/Top Branches)</h4>
+            <div id="oms-results" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Maharashtra / MHT CET Mode -->
+        <div id="panel-mh" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <span class="text-white font-medium">Physics (0 – 50)</span>
+                <span id="phy-val" class="font-mono font-bold text-cyanGlow">38</span>
+              </div>
+              <input id="phy-slider" type="range" min="0" max="50" step="1" value="38" class="w-full slider-cyan" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <span class="text-white font-medium">Chemistry (0 – 50)</span>
+                <span id="chem-val" class="font-mono font-bold text-emeraldGlow">42</span>
+              </div>
+              <input id="chem-slider" type="range" min="0" max="50" step="1" value="42" class="w-full slider-emerald" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <span class="text-white font-medium">Mathematics (0 – 100, step 2)</span>
+                <span id="math-val" class="font-mono font-bold text-saffron">74</span>
+              </div>
+              <input id="math-slider" type="range" min="0" max="100" step="2" value="74" class="w-full" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <div class="bg-white/5 rounded-xl p-4 text-center">
+                <div class="text-[11px] font-mono text-slate-400 uppercase">Total Score</div>
+                <div id="mh-total" class="font-mono text-2xl font-bold text-white mt-1">154 / 200</div>
+              </div>
+              <div class="bg-saffron/15 border border-saffron/30 rounded-xl p-4 text-center">
+                <div class="text-[11px] font-mono text-saffron uppercase">Est. Percentile</div>
+                <div id="mh-pct" class="font-mono text-2xl font-bold text-saffron mt-1">99.0+ %ile</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-3">Matching Target Colleges (Maharashtra Home Quota)</h4>
+            <div id="mh-results" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. TOP COLLEGES EXPLORER ==================== -->
+    <section id="colleges" class="reveal-card">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-cyanGlow">04 / Admissions</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Top Colleges Explorer</h2>
+          <p class="text-slate-400 mt-1 text-sm">Filter by city, All India quota availability, or institute type.</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-1.5 glass p-1.5 rounded-xl">
+          <button data-cfilter="all" class="cfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-saffron text-obsidian transition cursor-pointer">All (8)</button>
+          <button data-cfilter="pune" class="cfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer">Pune</button>
+          <button data-cfilter="mumbai" class="cfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer">Mumbai</button>
+          <button data-cfilter="ai" class="cfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer">All India Quota</button>
+          <button data-cfilter="govt" class="cfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer">Govt / Autonomous</button>
+        </div>
+      </div>
+
+      <div id="college-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== 6. INTERACTIVE CLASS 11 SYLLABUS TRACKER ==================== -->
+    <section id="syllabus" class="reveal-card">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-emeraldGlow">05 / Preparation</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Class 11 Syllabus Tracker (20% Weightage)</h2>
+          <p class="text-slate-400 mt-1 text-sm">Sirf ye 30 selected Class 11 chapters aate hain. Progress auto-save hoti hai.</p>
+        </div>
+        <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl glass border-cyanGlow/30 text-xs font-mono text-cyanGlow self-start">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Class 12 Full HSC Syllabus = 80% Weightage</span>
+        </span>
+      </div>
+
+      <div class="glass rounded-3xl p-6 sm:p-8">
+        <!-- Overall Progress Bar -->
+        <div class="mb-6">
+          <div class="flex justify-between text-xs font-mono mb-2">
+            <span class="text-slate-400">Overall Class 11 Completion</span>
+            <span id="syl-progress-text" class="text-emeraldGlow font-bold">0 / 30 Chapters (0%)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+            <div id="syl-progress-bar" class="h-full w-0 bg-gradient-to-r from-saffron via-cyanGlow to-emeraldGlow rounded-full transition-all duration-300"></div>
+          </div>
+        </div>
+
+        <!-- Subject Tabs -->
+        <div class="flex gap-2 mb-6 border-b border-white/10 pb-4">
+          <button data-stab="physics" class="stab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-cyanGlow text-obsidian transition cursor-pointer">Physics (10)</button>
+          <button data-stab="chemistry" class="stab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:text-white transition cursor-pointer">Chemistry (10)</button>
+          <button data-stab="maths" class="stab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:text-white transition cursor-pointer">Maths (10)</button>
+        </div>
+
+        <!-- Chapters Grid -->
+        <div id="syllabus-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. OMS / GUJARAT STUDENT PLAYBOOK & TRAVEL REALITY ==================== -->
+    <section id="oms" class="reveal-card">
+      <div class="mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-saffron">06 / Gujarat &amp; OMS Strategy</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">OMS Playbook &amp; Travel Reality</h2>
+        <p class="text-slate-400 mt-2">Bharuch / Gujarat se exam dene aur admission lene ka practical ground reality.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Travel -->
+        <div class="glass glass-hover rounded-2xl p-6">
+          <div class="p-2.5 rounded-xl bg-cyanGlow/15 text-cyanGlow w-fit mb-4">
+            <i data-lucide="train" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-white text-lg">Exam Center &amp; Travel</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            Centers mostly Maharashtra mein hote hain. Bharuch se sabse paas ke centers <strong class="text-white">Palghar / Thane / Mumbai</strong> ya <strong class="text-white">Nashik</strong> padte hain (Train se ~3.5 – 5 hours).
+          </p>
+        </div>
+
+        <!-- Quota Rules -->
+        <div class="glass glass-hover rounded-2xl p-6">
+          <div class="p-2.5 rounded-xl bg-saffron/15 text-saffron w-fit mb-4">
+            <i data-lucide="scale" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-white text-lg">OMS Quota &amp; Fee Rules</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            <strong>No MH State Reservation &amp; No TFWS</strong> for OMS students. Tum sirf <strong>All India Open Category</strong> mein count hote ho: <strong class="text-saffron">15%</strong> Private, <strong class="text-saffron">20%</strong> COEP, <strong class="text-saffron">30%</strong> ICT Mumbai.
+          </p>
+        </div>
+
+        <!-- Secret Weapon: ILS & Spot -->
+        <div class="glass glass-hover rounded-2xl p-6 border-emeraldGlow/30">
+          <div class="p-2.5 rounded-xl bg-emeraldGlow/15 text-emeraldGlow w-fit mb-4">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-bold text-white text-lg">Secret Weapon: ILS &amp; Spot</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            CAP ke baad top private colleges (<strong>SPIT, PICT, DJ Sanghvi, VIT Pune</strong>) apni <strong class="text-emeraldGlow">20% Institute Level Seats (ILS)</strong> &amp; ACAP Spot Rounds alag se bharte hain — yahan cutoff thoda neeche jata hai!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. CAP COUNSELLING & DOCUMENT CHECKLIST ==================== -->
+    <section id="cap" class="reveal-card">
+      <div class="mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-cyanGlow">07 / Admission Process</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">CAP Counselling &amp; Document Checklist</h2>
+      </div>
+
+      <!-- 5-Step Visual Stepper -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-8">
+        <div class="glass rounded-2xl p-4">
+          <div class="font-mono text-xs text-saffron font-bold mb-1">STEP 01</div>
+          <div class="font-display font-bold text-white text-sm">Online CAP Registration</div>
+          <p class="text-xs text-slate-400 mt-1">cetcell.mahacet.org (~₹800–₹1k)</p>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="font-mono text-xs text-saffron font-bold mb-1">STEP 02</div>
+          <div class="font-display font-bold text-white text-sm">E-Scrutiny Verification</div>
+          <p class="text-xs text-slate-400 mt-1">Online document check &amp; approval</p>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="font-mono text-xs text-saffron font-bold mb-1">STEP 03</div>
+          <div class="font-display font-bold text-white text-sm">Merit List Release</div>
+          <p class="text-xs text-slate-400 mt-1">Provisional → Final All India Rank</p>
+        </div>
+        <div class="glass rounded-2xl p-4">
+          <div class="font-mono text-xs text-saffron font-bold mb-1">STEP 04</div>
+          <div class="font-display font-bold text-white text-sm">300-Choice Option Form</div>
+          <p class="text-xs text-slate-400 mt-1">Fill up to 300 college+branch choices</p>
+        </div>
+        <div class="glass rounded-2xl p-4 border-emeraldGlow/30">
+          <div class="font-mono text-xs text-emeraldGlow font-bold mb-1">STEP 05</div>
+          <div class="font-display font-bold text-white text-sm">3 CAP + ILS/Spot</div>
+          <p class="text-xs text-slate-400 mt-1">Freeze or Betterment (Float) seat</p>
+        </div>
+      </div>
+
+      <!-- Auto-saving Document Checklist -->
+      <div class="glass rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display text-lg font-bold text-white">Required Documents Checklist (Auto-Saved)</h3>
+          <span id="doc-count" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-emeraldGlow/15 text-emeraldGlow">0 / 6 Ready</span>
+        </div>
+        <div id="doc-checklist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. COMPARISON TABLE ==================== -->
+    <section id="compare" class="reveal-card">
+      <div class="mb-8">
+        <span class="text-xs font-mono uppercase tracking-widest text-saffron">08 / Head-to-Head</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">MHT CET vs GUJCET vs JEE Main</h2>
+      </div>
+
+      <div class="glass rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-white/5 font-mono text-xs uppercase text-slate-300">
+              <tr>
+                <th class="px-5 py-4">Feature</th>
+                <th class="px-5 py-4 text-saffron">MHT CET 2027</th>
+                <th class="px-5 py-4 text-cyanGlow">GUJCET 2027</th>
+                <th class="px-5 py-4 text-emeraldGlow">JEE Main 2027</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-slate-300">
+              <tr>
+                <td class="px-5 py-3.5 font-semibold text-white">Exam Mode</td>
+                <td class="px-5 py-3.5">Online CBT (Locked 90+90m)</td>
+                <td class="px-5 py-3.5">Offline OMR (Pen &amp; Paper)</td>
+                <td class="px-5 py-3.5">Online CBT (3 Hours)</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-semibold text-white">Total Marks</td>
+                <td class="px-5 py-3.5 font-mono">200 Marks (150 Qs)</td>
+                <td class="px-5 py-3.5 font-mono">120 Marks (120 Qs)</td>
+                <td class="px-5 py-3.5 font-mono">300 Marks (75 Qs)</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-semibold text-white">Negative Marking</td>
+                <td class="px-5 py-3.5 text-emeraldGlow font-semibold">ZERO (0)</td>
+                <td class="px-5 py-3.5 text-rose-400">-0.25 per wrong</td>
+                <td class="px-5 py-3.5 text-rose-400">-1 per wrong</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-semibold text-white">Board Weightage</td>
+                <td class="px-5 py-3.5">0% (Only 45% eligibility)</td>
+                <td class="px-5 py-3.5 text-amber-400 font-semibold">50% PCM Theory %ile</td>
+                <td class="px-5 py-3.5">0% (75% for NIT/IIT)</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-semibold text-white">Attempts</td>
+                <td class="px-5 py-3.5">2 Attempts (Apr &amp; May)</td>
+                <td class="px-5 py-3.5">1 Attempt (28 Mar)</td>
+                <td class="px-5 py-3.5">2 Attempts (Jan &amp; Apr)</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-semibold text-white">OMS / Gujarat Strategy</td>
+                <td class="px-5 py-3.5">JEE Main preferred over CET in CAP</td>
+                <td class="px-5 py-3.5">Home State High-ROI Backup</td>
+                <td class="px-5 py-3.5">Primary Target (NITs + MH AI Quota)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-xs font-mono text-slate-400">
+        MHT CET 2027 Master Blueprint • Built for PCM &amp; OMS Aspirants
+      </div>
+      <div class="flex items-center gap-3 no-print">
+        <button id="reset-all-btn" class="px-3.5 py-2 rounded-xl glass hover:border-rose-500/40 text-xs font-mono text-slate-300 hover:text-rose-300 transition flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Reset Saved Progress</span>
+        </button>
+        <button id="print-btn" class="px-3.5 py-2 rounded-xl bg-saffron text-obsidian hover:bg-orange-400 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span>Print / Save as PDF</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // 1. Initialize Lucide Icons
+    if (window.lucide) lucide.createIcons();
+
+    // 2. Custom Toast Helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 2600);
+    }
+
+    // 3. Lenis Smooth Scroll + GSAP ScrollTrigger (Safe Fallback: Elements always visible)
+    let lenis = null;
+    try {
+      if (window.Lenis) {
+        lenis = new Lenis({
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+        });
+
+        lenis.on('scroll', (e) => {
+          if (window.ScrollTrigger) ScrollTrigger.update();
+          const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = maxScroll > 0 ? (e.scroll / maxScroll) * 100 : 0;
+          document.getElementById('scroll-progress').style.width = `${pct}%`;
+        });
+
+        if (window.gsap) {
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+          requestAnimationFrame(raf);
+        }
+      }
+
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        document.querySelectorAll('.reveal-card').forEach((sec) => {
+          gsap.from(sec, {
+            y: 30,
+            duration: 0.75,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: sec,
+              start: 'top 88%',
+              once: true,
+            },
+          });
+        });
+      }
+    } catch (err) {
+      console.warn('Animation init fallback:', err);
+    }
+
+    // Smooth anchor navigation
+    document.querySelectorAll('[data-scroll-to]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = el.getAttribute('data-scroll-to');
+        if (lenis) {
+          lenis.scrollTo(target, { offset: -90, duration: 1.2 });
+        } else {
+          const node = document.querySelector(target);
+          if (node) node.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // 4. Dual Live Countdown Timers
+    function updateCountdown(id, isoDate) {
+      const diff = Math.max(0, new Date(isoDate).getTime() - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff / 3600000) % 24);
+      const m = Math.floor((diff / 60000) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.querySelector('[data-unit="d"]').textContent = String(d).padStart(2, '0');
+      el.querySelector('[data-unit="h"]').textContent = String(h).padStart(2, '0');
+      el.querySelector('[data-unit="m"]').textContent = String(m).padStart(2, '0');
+      el.querySelector('[data-unit="s"]').textContent = String(s).padStart(2, '0');
+    }
+
+    function tickAll() {
+      updateCountdown('cd-s1', '2027-04-16T09:00:00+05:30');
+      updateCountdown('cd-s2', '2027-05-10T09:00:00+05:30');
+    }
+    tickAll();
+    setInterval(tickAll, 1000);
+
+    // 5. College Master Data
+    const collegesData = [
+      { name: 'COEP Tech University', city: 'Pune', cityKey: 'pune', type: 'Govt / Uni', isGovt: true, hasAI: true, fee: '₹90k – 1.2L / yr', aiCut: 99.1, aiLabel: '99.1 – 99.5+', mhCut: 99.5, mhLabel: '99.5+', extra: '20% AI Seats • Avg ₹12–16 LPA' },
+      { name: 'VJTI Mumbai', city: 'Mumbai', cityKey: 'mumbai', type: 'Govt Aided', isGovt: true, hasAI: false, fee: '₹85k – 1.1L / yr', aiCut: null, aiLabel: 'NO All India Seats', mhCut: 99.7, mhLabel: '99.7+', extra: 'MH Domicile Only • Avg ₹13–18 LPA' },
+      { name: 'SPIT Mumbai', city: 'Mumbai', cityKey: 'mumbai', type: 'Autonomous Pvt', isGovt: true, hasAI: true, fee: '₹1.8 – 2.2L / yr', aiCut: 98.9, aiLabel: '98.9 – 99.2+', mhCut: 98.5, mhLabel: '98.5+', extra: 'ILS/Spot Available • Avg ₹13–15 LPA' },
+      { name: 'PICT Pune', city: 'Pune', cityKey: 'pune', type: 'Private (CS/IT)', isGovt: false, hasAI: true, fee: '₹1.1 – 1.5L / yr', aiCut: 98.5, aiLabel: '98.5 – 98.9+', mhCut: 97.0, mhLabel: '97.0+', extra: 'ILS/Spot Available • Avg ₹11–13 LPA' },
+      { name: 'DJ Sanghvi', city: 'Mumbai', cityKey: 'mumbai', type: 'Private', isGovt: false, hasAI: true, fee: '₹2.0 – 2.2L / yr', aiCut: 98.3, aiLabel: '98.3 – 98.6+', mhCut: 98.0, mhLabel: '98.0+', extra: 'ILS/Spot Available • Strong Coding' },
+      { name: 'ICT Mumbai', city: 'Mumbai', cityKey: 'mumbai', type: 'Govt / Deemed', isGovt: true, hasAI: true, fee: '₹85k – 1.0L / yr', aiCut: 97.5, aiLabel: '97.5 – 99.0+', mhCut: 98.0, mhLabel: '98.0+', extra: '30% AI Seats • Chemical/Tech Leader' },
+      { name: 'VIT Pune', city: 'Pune', cityKey: 'pune', type: 'Autonomous Pvt', isGovt: true, hasAI: true, fee: '₹1.8 – 2.0L / yr', aiCut: 96.5, aiLabel: '96.5 – 96.7+', mhCut: 97.0, mhLabel: '97.0+', extra: 'ILS/Spot Available • Modern Campus' },
+      { name: 'PCCOE Pune', city: 'Pune', cityKey: 'pune', type: 'Autonomous Pvt', isGovt: true, hasAI: true, fee: '₹1.4 – 1.6L / yr', aiCut: 96.3, aiLabel: '96.3 – 97.1+', mhCut: 97.0, mhLabel: '97.0+', extra: 'Strong Placements & Discipline' },
+    ];
+
+    // 6. Score-to-Percentile & College Predictor Logic
+    const modeOmsBtn = document.getElementById('mode-oms');
+    const modeMhBtn = document.getElementById('mode-mh');
+    const panelOms = document.getElementById('panel-oms');
+    const panelMh = document.getElementById('panel-mh');
+
+    modeOmsBtn.addEventListener('click', () => {
+      modeOmsBtn.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-saffron text-obsidian transition cursor-pointer';
+      modeMhBtn.className = 'px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+      panelOms.classList.remove('hidden');
+      panelMh.classList.add('hidden');
+    });
+
+    modeMhBtn.addEventListener('click', () => {
+      modeMhBtn.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-cyanGlow text-obsidian transition cursor-pointer';
+      modeOmsBtn.className = 'px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+      panelMh.classList.remove('hidden');
+      panelOms.classList.add('hidden');
+    });
+
+    // OMS Predictor
+    const jeeSlider = document.getElementById('jee-slider');
+    const jeeVal = document.getElementById('jee-val');
+    const omsResults = document.getElementById('oms-results');
+
+    function updateOmsPredictor() {
+      const pct = parseFloat(jeeSlider.value);
+      jeeVal.textContent = `${pct.toFixed(1)}%`;
+      omsResults.innerHTML = '';
+
+      collegesData.filter((c) => c.hasAI).forEach((c) => {
+        let status = 'Reach', badge = 'bg-rose-500/15 text-rose-400 border-rose-500/30';
+        if (pct >= c.aiCut + 0.2) {
+          status = 'Safe';
+          badge = 'bg-emeraldGlow/15 text-emeraldGlow border-emeraldGlow/30';
+        } else if (pct >= c.aiCut - 0.5) {
+          status = 'Moderate';
+          badge = 'bg-amber-500/15 text-amber-400 border-amber-500/30';
+        }
+        const div = document.createElement('div');
+        div.className = 'bg-white/[0.03] border border-white/10 rounded-xl p-3.5 flex items-center justify-between gap-2';
+        div.innerHTML = `
+          <div>
+            <div class="font-display font-bold text-white text-sm">${c.name}</div>
+            <div class="text-[11px] font-mono text-slate-400">AI Cutoff: ${c.aiLabel}</div>
+          </div>
+          <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg border ${badge}">${status}</span>
+        `;
+        omsResults.appendChild(div);
+      });
+    }
+    jeeSlider.addEventListener('input', updateOmsPredictor);
+    updateOmsPredictor();
+
+    // MH Predictor
+    const phySlider = document.getElementById('phy-slider');
+    const chemSlider = document.getElementById('chem-slider');
+    const mathSlider = document.getElementById('math-slider');
+    const mhResults = document.getElementById('mh-results');
+
+    function estimateMhPercentile(total) {
+      if (total >= 160) return { label: '99.5+ %ile', val: 99.6 };
+      if (total >= 145) return { label: '99.0+ %ile', val: 99.1 };
+      if (total >= 125) return { label: '97.0 – 98.9%', val: 98.0 };
+      if (total >= 110) return { label: '95.0 – 96.9%', val: 96.0 };
+      if (total >= 90) return { label: '90.0 – 94.9%', val: 92.0 };
+      return { label: '< 90.0 %ile', val: 85.0 };
+    }
+
+    function updateMhPredictor() {
+      const p = parseInt(phySlider.value, 10);
+      const c = parseInt(chemSlider.value, 10);
+      const m = parseInt(mathSlider.value, 10);
+      const total = p + c + m;
+      const est = estimateMhPercentile(total);
+
+      document.getElementById('phy-val').textContent = p;
+      document.getElementById('chem-val').textContent = c;
+      document.getElementById('math-val').textContent = m;
+      document.getElementById('mh-total').textContent = `${total} / 200`;
+      document.getElementById('mh-pct').textContent = est.label;
+
+      mhResults.innerHTML = '';
+      collegesData.forEach((col) => {
+        let status = 'Reach', badge = 'bg-rose-500/15 text-rose-400 border-rose-500/30';
+        if (est.val >= col.mhCut) {
+          status = 'Safe';
+          badge = 'bg-emeraldGlow/15 text-emeraldGlow border-emeraldGlow/30';
+        } else if (est.val >= col.mhCut - 1.2) {
+          status = 'Moderate';
+          badge = 'bg-amber-500/15 text-amber-400 border-amber-500/30';
+        }
+        const div = document.createElement('div');
+        div.className = 'bg-white/[0.03] border border-white/10 rounded-xl p-3.5 flex items-center justify-between gap-2';
+        div.innerHTML = `
+          <div>
+            <div class="font-display font-bold text-white text-sm">${col.name}</div>
+            <div class="text-[11px] font-mono text-slate-400">MH CET: ${col.mhLabel}</div>
+          </div>
+          <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg border ${badge}">${status}</span>
+        `;
+        mhResults.appendChild(div);
+      });
+    }
+    [phySlider, chemSlider, mathSlider].forEach((s) => s.addEventListener('input', updateMhPredictor));
+    updateMhPredictor();
+
+    // 7. Top Colleges Explorer Filter
+    const collegeCardsEl = document.getElementById('college-cards');
+    function renderCollegeCards(filter = 'all') {
+      collegeCardsEl.innerHTML = '';
+      const list = collegesData.filter((c) => {
+        if (filter === 'pune') return c.cityKey === 'pune';
+        if (filter === 'mumbai') return c.cityKey === 'mumbai';
+        if (filter === 'ai') return c.hasAI;
+        if (filter === 'govt') return c.isGovt;
+        return true;
+      });
+
+      list.forEach((c) => {
+        const aiColor = c.hasAI ? 'text-saffron' : 'text-rose-400';
+        const card = document.createElement('div');
+        card.className = 'glass glass-hover rounded-2xl p-5 flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/10 text-slate-200">${c.type}</span>
+              <span class="text-xs text-slate-400">${c.city}</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg">${c.name}</h3>
+            <div class="mt-4 space-y-2 text-xs font-mono">
+              <div class="flex justify-between"><span class="text-slate-400">Fees:</span><span class="text-white">${c.fee}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">AI JEE:</span><span class="${aiColor} font-bold">${c.aiLabel}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">MH CET:</span><span class="text-cyanGlow">${c.mhLabel}</span></div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 text-[11px] text-slate-400">${c.extra}</div>
+        `;
+        collegeCardsEl.appendChild(card);
+      });
+    }
+    renderCollegeCards('all');
+
+    document.querySelectorAll('.cfilter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cfilter-btn').forEach((b) => {
+          b.className = 'cfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+        });
+        btn.className = 'cfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-saffron text-obsidian transition cursor-pointer';
+        renderCollegeCards(btn.dataset.cfilter);
+      });
+    });
+
+    // 8. Interactive Class 11 Syllabus Tracker (localStorage)
+    const syllabusData = {
+      physics: ['Vectors', 'Error Analysis', 'Motion in a Plane', 'Laws of Motion', 'Gravitation', 'Thermal Properties of Matter', 'Sound', 'Optics', 'Electrostatics', 'Semiconductors'],
+      chemistry: ['Basic Concepts of Chemistry', 'Structure of Atom', 'Chemical Bonding', 'Redox Reactions', 'Elements of Group 1 & 2', 'States of Matter', 'Adsorption & Colloids', 'Hydrocarbons', 'Basic Principles of Organic Chemistry', 'Chemistry in Everyday Life'],
+      maths: ['Trigonometry II', 'Straight Line', 'Circle', 'Probability', 'Complex Numbers', 'Permutations & Combinations', 'Functions', 'Limits', 'Continuity', 'Conic Sections'],
+    };
+
+    let activeSub = 'physics';
+    let sylState = {};
+    try { sylState = JSON.parse(localStorage.getItem('mhtcet2027_syllabus') || '{}'); } catch (e) {}
+
+    const syllabusGrid = document.getElementById('syllabus-grid');
+    function updateSyllabusProgress() {
+      const total = 30;
+      const done = Object.values(sylState).filter(Boolean).length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('syl-progress-text').textContent = `${done} / ${total} Chapters (${pct}%)`;
+      document.getElementById('syl-progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderSyllabus(sub) {
+      activeSub = sub;
+      syllabusGrid.innerHTML = '';
+      syllabusData[sub].forEach((chap, idx) => {
+        const key = `${sub}_${idx}`;
+        const checked = !!sylState[key];
+        const label = document.createElement('label');
+        label.className = 'flex items-center gap-3 p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/5 cursor-pointer transition';
+        label.innerHTML = `
+          <input type="checkbox" ${checked ? 'checked' : ''} class="w-4 h-4 accent-saffron rounded cursor-pointer" />
+          <span class="text-sm ${checked ? 'line-through text-slate-500' : 'text-slate-200'}">${chap}</span>
+        `;
+        label.querySelector('input').addEventListener('change', (e) => {
+          sylState[key] = e.target.checked;
+          try { localStorage.setItem('mhtcet2027_syllabus', JSON.stringify(sylState)); } catch (err) {}
+          renderSyllabus(activeSub);
+          updateSyllabusProgress();
+        });
+        syllabusGrid.appendChild(label);
+      });
+      updateSyllabusProgress();
+    }
+    renderSyllabus('physics');
+
+    document.querySelectorAll('.stab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.stab-btn').forEach((b) => {
+          b.className = 'stab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:text-white transition cursor-pointer';
+        });
+        btn.className = 'stab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-cyanGlow text-obsidian transition cursor-pointer';
+        renderSyllabus(btn.dataset.stab);
+      });
+    });
+
+    // 9. CAP Document Checklist (localStorage)
+    const docsList = [
+      '10th Marksheet',
+      '12th Marksheet',
+      'JEE Main / MHT CET Scorecard',
+      'Aadhaar Card',
+      'School Leaving Certificate (LC / TC)',
+      'Indian Nationality Proof (Passport / Birth Cert / LC)',
+    ];
+    let docState = {};
+    try { docState = JSON.parse(localStorage.getItem('mhtcet2027_docs') || '{}'); } catch (e) {}
+
+    const docChecklistEl = document.getElementById('doc-checklist');
+    function renderDocs() {
+      docChecklistEl.innerHTML = '';
+      let count = 0;
+      docsList.forEach((doc, i) => {
+        const key = `doc_${i}`;
+        const checked = !!docState[key];
+        if (checked) count++;
+        const label = document.createElement('label');
+        label.className = 'flex items-center gap-3 p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/5 cursor-pointer transition';
+        label.innerHTML = `
+          <input type="checkbox" ${checked ? 'checked' : ''} class="w-4 h-4 accent-emeraldGlow rounded cursor-pointer" />
+          <span class="text-xs sm:text-sm ${checked ? 'line-through text-slate-500' : 'text-slate-200'}">${doc}</span>
+        `;
+        label.querySelector('input').addEventListener('change', (e) => {
+          docState[key] = e.target.checked;
+          try { localStorage.setItem('mhtcet2027_docs', JSON.stringify(docState)); } catch (err) {}
+          renderDocs();
+        });
+        docChecklistEl.appendChild(label);
+      });
+      document.getElementById('doc-count').textContent = `${count} / ${docsList.length} Ready`;
+    }
+    renderDocs();
+
+    // 10. Footer Actions: Reset Progress & Print/PDF
+    document.getElementById('reset-all-btn').addEventListener('click', () => {
+      sylState = {};
+      docState = {};
+      try {
+        localStorage.removeItem('mhtcet2027_syllabus');
+        localStorage.removeItem('mhtcet2027_docs');
+      } catch (e) {}
+      renderSyllabus(activeSub);
+      renderDocs();
+      showToast('All saved progress reset!');
+    });
+
+    document.getElementById('print-btn').addEventListener('click', () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>
